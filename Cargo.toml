@@ -1,0 +1,30 @@
+[package]
+name = "cell"
+version = "0.0.1"
+edition = "2021"
+description = "Cell: a lightweight, daemonless container runtime that reuses the host OS instead of a base image"
+license = "Apache-2.0"
+repository = "https://github.com/syrian2012/cell"
+readme = "README.md"
+keywords = ["container", "runtime", "namespaces", "linux", "ipvlan"]
+categories = ["command-line-utilities", "os::linux-apis"]
+publish = false
+
+[dependencies]
+anyhow = "1.0.105"
+clap = { version = "4.6.10", features = ["derive"] }
+hex = "0.4.3"
+libc = "0.2.191"
+serde = { version = "1.0.229", features = ["derive"] }
+serde_json = "1.0.154"
+serde_yaml_ng = "0.10.0"
+sha2 = "0.11.3"
+tar = "0.4.46"
+zstd = "0.14.5"
+
+[profile.release]
+opt-level = "s"
+lto = true
+panic = "abort"
+strip = true
+codegen-units = 1
