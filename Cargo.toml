@@ -5,7 +5,6 @@ edition = "2021"
 description = "Cell: a lightweight, daemonless container runtime that reuses the host OS instead of a base image"
 license = "Apache-2.0"
 repository = "https://github.com/syrian2012/cell"
-readme = "README.md"
 keywords = ["container", "runtime", "namespaces", "linux", "ipvlan"]
 categories = ["command-line-utilities", "os::linux-apis"]
 publish = false

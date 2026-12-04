@@ -13,7 +13,7 @@ ver=$(sed -n 's/^version = "\(.*\)"/\1/p' Cargo.toml | head -1)
 name="cell-$ver-x86_64-linux-el9"
 rm -rf dist && mkdir -p "dist/$name/bench"
 install -m 0755 target/release/cell builder/cell-build.sh "dist/$name/"
-cp LICENSE README.md CHANGELOG.md "dist/$name/"
+cp LICENSE "dist/$name/"
 cp bench/Cellfile bench/cells.yaml bench/nginx.conf bench/Dockerfile bench/start.sh "dist/$name/bench/"
 cp -r bench/app "dist/$name/bench/"
 tar --owner=0 --group=0 --numeric-owner -C dist -czf "dist/$name.tar.gz" "$name"

@@ -1,5 +1,5 @@
 # EXAMPLE values (RFC 5737 documentation addresses). Replace parent, addresses and gateway with ones that are
-# free on your network before running `cell up` (see README, "Quick start").
+# free on your network before running `cell up`.
 version: 1
 cells:
   web1:
