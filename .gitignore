@@ -1,0 +1,21 @@
+/target/
+*.tar.gz
+*.tar.zst
+/dist/
+# Generated benchmark content and results
+/bench/app/public/big.html
+/bench/app/public/img/
+/bench/app/public/images.txt
+/bench/results/
+# Local-only material that must never be published
+/docs/
+/openspec/
+/SRS*
+/.claude/
+
+# Local tooling and editors
+__pycache__/
+*.pyc
+.idea/
+.vscode/
+*.swp
