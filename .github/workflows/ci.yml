@@ -16,7 +16,7 @@ jobs:
     name: Format, lint, unit tests
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Install Rust
         run: rustup toolchain install stable --profile minimal -c rustfmt,clippy && rustup default stable
       - run: cargo fmt --check
@@ -27,7 +27,7 @@ jobs:
     name: ShellCheck
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - run: shellcheck -S warning builder/cell-build.sh tests/integration.sh scripts/package-release.sh bench/start.sh
 
   build-el9:
@@ -37,7 +37,7 @@ jobs:
     steps:
       - name: Install build tools
         run: dnf -y install gcc make git tar gzip
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Install Rust
         run: curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y --profile minimal
       - name: Build
