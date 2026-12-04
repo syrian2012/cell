@@ -1,0 +1,21 @@
+# EXAMPLE values (RFC 5737 documentation addresses). Replace parent, addresses and gateway with ones that are
+# free on your network before running `cell up` (see README, "Quick start").
+version: 1
+cells:
+  web1:
+    image: nginx-node
+    hostname: web1
+    resources:
+      cpus: 2
+      memory: 512M
+      pids: 512
+    mounts:
+      - ./app:/app:ro
+      - ./nginx.conf:/etc/nginx/nginx.conf:ro
+    net:
+      parent: eth0
+      ipv4: { address: 192.0.2.10/24, gateway: 192.0.2.1 }
+      ipv6: { address: "fd42:ce11::10/64" }
+      dns: ["1.1.1.1", "9.9.9.9"]
+      allow: ["tcp/80", "tcp/443"]
+    ephemeral: true

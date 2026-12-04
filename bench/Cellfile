@@ -1,0 +1,10 @@
+name    nginx-node
+base    host
+
+module  nodejs:22
+pkg     nginx nodejs
+
+env     NODE_ENV=production
+
+proc    node   /usr/bin/node /app/app.js
+proc    nginx  /usr/sbin/nginx -g "daemon off;"
